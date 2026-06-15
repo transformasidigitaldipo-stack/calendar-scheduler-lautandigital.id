@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<!--
+  Calendar Scheduler
+  Credit: lautandigital.id
+  © 2026 lautandigital.id — All rights reserved
+-->
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Calendar Scheduler by lautandigital.id" />
+  <title>Calendar Scheduler — lautandigital.id</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ── Header ── -->
+  <header>
+    <h1>
+      <span class="icon">📅</span>
+      Calendar Scheduler
+    </h1>
+    <span class="header-credit">lautandigital.id</span>
+  </header>
+
+  <!-- ── Main layout ── -->
+  <main>
+
+    <!-- Calendar panel -->
+    <div class="panel">
+      <div class="calendar-header">
+        <h2 id="month-label">Juni 2026</h2>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button class="btn-today" id="btn-today">Hari Ini</button>
+          <div class="nav-btns">
+            <button class="btn-icon" id="btn-prev" title="Bulan sebelumnya">&#8249;</button>
+            <button class="btn-icon" id="btn-next" title="Bulan berikutnya">&#8250;</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day-of-week labels -->
+      <div class="weekdays">
+        <span>Min</span>
+        <span>Sen</span>
+        <span>Sel</span>
+        <span>Rab</span>
+        <span>Kam</span>
+        <span>Jum</span>
+        <span>Sab</span>
+      </div>
+
+      <!-- Date cells (rendered by JS) -->
+      <div class="days-grid" id="days-grid"></div>
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar-panel">
+
+      <!-- Add event form -->
+      <div class="form-card">
+        <h3>✏️ Tambah Jadwal</h3>
+
+        <div class="form-group">
+          <label for="input-title">Judul</label>
+          <input id="input-title" type="text" placeholder="Nama kegiatan…" />
+        </div>
+
+        <div class="form-group">
+          <label for="input-date">Tanggal</label>
+          <input id="input-date" type="date" />
+        </div>
+
+        <div class="form-group">
+          <label for="input-time">Waktu <span style="font-weight:400;text-transform:none">(opsional)</span></label>
+          <input id="input-time" type="time" />
+        </div>
+
+        <div class="form-group">
+          <label for="input-note">Catatan <span style="font-weight:400;text-transform:none">(opsional)</span></label>
+          <textarea id="input-note" placeholder="Deskripsi singkat…"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Warna</label>
+          <div class="color-row">
+            <div class="color-dot active" data-color="indigo" style="background:#4f46e5" title="Indigo"></div>
+            <div class="color-dot"        data-color="cyan"   style="background:#0891b2" title="Cyan"></div>
+            <div class="color-dot"        data-color="green"  style="background:#059669" title="Hijau"></div>
+            <div class="color-dot"        data-color="amber"  style="background:#d97706" title="Amber"></div>
+            <div class="color-dot"        data-color="red"    style="background:#dc2626" title="Merah"></div>
+          </div>
+        </div>
+
+        <button class="btn-add" id="btn-add">+ Tambahkan Jadwal</button>
+      </div>
+
+      <!-- Upcoming events -->
+      <div class="upcoming-card">
+        <h3>🗓️ Jadwal Mendatang</h3>
+        <div class="upcoming-list" id="upcoming-list">
+          <p class="empty-state">Belum ada jadwal mendatang.</p>
+        </div>
+      </div>
+
+    </aside>
+  </main>
+
+  <!-- ── Day detail modal ── -->
+  <div class="modal-overlay hidden" id="modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h3 id="modal-title">Detail Jadwal</h3>
+        <button class="btn-close" id="modal-close" title="Tutup">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer">lautandigital.id</div>
+    </div>
+  </div>
+
+  <!-- ── Footer ── -->
+  <footer>
+    Dibuat dengan ❤️ oleh <a href="https://lautandigital.id" target="_blank" rel="noopener">lautandigital.id</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
